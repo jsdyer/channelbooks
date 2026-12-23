@@ -1,16 +1,25 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "channelbooks",
+  "title": "Channel Books",
+  "description": "Put two Canadian TV channels side by side. Explore revenue, operating income and Canadian programming expenses from 2021 to 2025.",
+  "category": "media",
+  "tags": [
+    "television",
+    "TSN",
+    "Sportsnet",
+    "broadcasting",
+    "revenues",
+    "CRTC",
+    "Canadian programming",
+    "CBC"
+  ],
+  "icon": "tv-minimal",
+  "url": "/channelbooks/",
+  "source": "https://github.com/jsdyer/channelbooks",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "The CRTC’s 2025 financial summaries report five years of figures for individual discretionary and on-demand services."
   }
 }

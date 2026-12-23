@@ -1,40 +1,56 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
+<html lang="en-CA" data-theme="channelbooks">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{{DESCRIPTION}}">
+<meta name="referrer" content="no-referrer">
+<title>Compare Canadian TV channel revenue and operating income · CoolCode</title>
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<link rel="preload" href="./display.woff2" as="font" type="font/woff2" crossorigin>
+<script type="module" src="./app.mjs"></script>
+{{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<a class="skip" href="#main">Skip to tool</a>
+<header><nav class="wrap"><a href="https://coolcode.ca/"><svg xmlns="http://www.w3.org/2000/svg" class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect fill="#161732" width="48" height="48" rx="12"/><path stroke="#6ff9dc" stroke-width="3" fill="none" d="m12 6 12 10L35 5M8 15h32v23H8z"/><path stroke="#ff927e" stroke-width="5" d="M15 21v11m9-11v11m9-11v11"/></svg>CoolCode.ca</a><a href="#method" id="how">Sources &amp; method ↓</a></nav>
+
+<div class="wrap hero"><div><div class="kicker">Canadian TV  &nbsp; / &nbsp; 2021 – 2025</div><h1>{{TITLE}}</h1>
+<p class="intro">Pick two TV services. See which brought in more money and how much each earned after operating expenses.</p>{{COMMITMENTS}}</div>
+<svg class="art" viewBox="0 0 325 196" aria-hidden="true">
+<defs><pattern id="scan" width="3" height="5" patternUnits="userSpaceOnUse"><path stroke="#20134a" opacity=".24" stroke-width="2" d="M0 1h3"/></pattern><clipPath id="screen"><rect x="65" y="60" width="149" height="94" rx="19"/></clipPath></defs>
+<g stroke="#555188" stroke-width="1.5" fill="none"><ellipse cx="169" cy="114" rx="160" ry="52" transform="rotate(-20 169 114)"/><circle cx="301" cy="46" r="5" fill="#ff927e"/></g>
+<g transform="rotate(-5 169 114)" stroke="#0a0b20" stroke-width="4" stroke-linejoin="round">
+<path d="m97 12 61 41 57-40" fill="none" stroke="#cfbedc"/><path fill="#9085b7" d="M76 160h158l-12 26h-19l-2-14H109l-5 14H84z"/>
+<rect x="54" y="50" width="223" height="130" rx="19" fill="#584b86"/><rect x="44" y="41" width="223" height="130" rx="19" fill="#b7a9fa"/>
+<rect x="58" y="53" width="163" height="108" rx="24" fill="#19182e"/><g clip-path="url(#screen)" stroke="none">
+<path fill="#faefcc" d="M64 60h151v95H64z"/><path fill="#f8d451" d="M87 60h22v95H87z"/><path fill="#58efd9" d="M109 60h22v95h-22z"/><path fill="#6dd574" d="M131 60h22v95h-22z"/><path fill="#ed78cc" d="M153 60h22v95h-22z"/><path fill="#ff876b" d="M175 60h22v95h-22z"/><path fill="#596bf5" d="M197 60h22v95h-22z"/><path fill="#3c2746" d="M66 129h150v25H66z"/><path fill="url(#scan)" d="M64 60h155v98H64z"/>
+<path d="M79 110h26l15-30 18 40 17-23 15 13h32" fill="none" stroke="#13152e" stroke-width="6"/></g>
+<g fill="#292845"><circle cx="243" cy="74" r="11"/><circle cx="243" cy="106" r="11"/></g><path d="m244 74 5-6m-7 38-4 5" stroke="white"/><path d="M231 133h23m-23 9h23m-23 9h23" stroke="#524874"/></g><path fill="#6ff9dc" d="m36 28 4 13 13 4-13 4-4 13-4-13-13-4 13-4zm253 102 3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+</div></header>
+<main class="wrap" id="main">
+<div id="loading" class="bad" role="status">Loading the public records…<noscript> Enable JavaScript to explore the tables. The official sources are linked below.</noscript></div><div id="app" hidden>
+<div class="row presets"><div id="pairs" class="chips" aria-label="Sample comparisons"></div><button class="btn" id="share">Copy comparison link</button></div>
+<section class="board">
+<div class="tune"><label><span>01 &nbsp; First service</span><select id="a"></select></label>
+<button id="swap" title="Swap services" aria-label="Swap services">⇄</button>
+<label><span>02 &nbsp; Second service</span><select id="b"></select></label></div>
+<div class="row controls"><div class="chips" id="metrics"></div><label class="year">Year <select id="year"></select></label></div>
+<p id="definition" class="note"></p>
+<div class="duel" id="duel" aria-live="polite"></div>
+<div class="take" id="take"></div>
+<div class="history"><div class="row"><h2 id="axis"></h2><small>Choose a year to compare ↑</small></div>
+<div id="bars"></div></div>
+<details><summary>Check the numbers and sources</summary><div id="raw"></div></details>
+</section>
+<section class="directory"><div class="kicker">Service directory</div><div class="row"><h2>Change the channel</h2><label><span class="sr">Find a service or owner</span><input type="search" id="find" placeholder="Search channels or owners"></label></div>
+<div class="row"><p class="note" id="total" role="status"></p><div class="chips" id="slots"></div></div><div id="guide"></div><button class="btn" id="more">Show more services</button></section>
+</div>
+<!-- common-use-links -->
+<details id="method"><summary>Sources &amp; method</summary><p>Source · <a href="https://crtc.gc.ca/eng/industr/fin.htm">CRTC financial summaries</a> → Discretionary and On-Demand → Individual → 2025 XLSX → Individuals. Includes 146 services and reporting years 2021–2025. Values are nominal Canadian dollars. A service is one undertaking, so Sportsnet, Sportsnet One and Sportsnet 360 have separate figures.</p><p>For example, in 2025 Sportsnet reported $759,171,310 in revenue and $5,114,303 in operating income. TSN reported $617,407,139 and $149,937,007 respectively. Operating income is measured before interest and taxes and differs from bottom-line profit. Programming expenses are a separate reported series. No audience counts, retail prices or owner totals are inferred.</p><p>Missing values stay blank. The directory sorts by the selected metric in the selected year. All differences use unrounded amounts. The chart compares magnitudes. Negative amounts carry a minus sign and hatching.</p></details>
+</main>
+<footer class="wrap"><div class="row"><span>By Jeffrey Dyer · <a href="https://coolcode.ca/">CoolCode.ca</a></span><span>Data checked <time id="date">2026-12-22</time> · Canadian dollars</span></div>
+<p>Searches and comparisons stay in your browser. The site counter receives the tool ID only. Source links open the publisher’s site.</p>
+<nav><a href="/aircheckdiary/">Explore TV logs</a> <a href="{{SOURCE_URL}}">Source code</a> {{ISSUE_LINK}}</nav></footer>
+</body></html>
