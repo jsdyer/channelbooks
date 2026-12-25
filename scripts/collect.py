@@ -35,6 +35,7 @@ def main():
 def prepare(items, cache):
     from io import BytesIO
     import openpyxl
+    from openpyxl.utils import get_column_letter
     book = openpyxl.load_workbook(BytesIO(read_source(items[0], cache)), read_only=True, data_only=True)
     rows = list(book['Individuals'].values)
     offsets = [n for n, r in enumerate(rows) if r[1] == 'Undertaking #' and r[2] == 'Service Name']
@@ -48,7 +49,16 @@ def prepare(items, cache):
             raise ValueError(f'Unexpected periods at row {a + 1}')
         def metric(label):
             return [data[label][i] if type(data[label][i]) in (float, int) else None for i in columns]
-        results.append(dict(id=str(header[1]), name=header[2], owner=header[6], line=a+2,
+        # Some blocks have extra headings, so never infer the amount's address
+        # from the service number or the position of a different service.
+        def references(label):
+            lines = [j + 1 for j in range(a, b) if rows[j][1] == label]
+            if len(lines) != 1:
+                raise ValueError(f'Expected one {label} for {header[1]}')
+            return [f'{get_column_letter(i + 1)}{lines[0]}' for i in columns]
+        cells = dict(revenue=references('Total Revenue'), expenses=references('Total Expenses'),
+                     income=references('Operating Income'), canadian=references('Total Canadian Programming'))
+        results.append(dict(id=str(header[1]), name=header[2], owner=header[6], line=a+2, cells=cells,
                             revenue=metric('Total Revenue'), income=metric('Operating Income'),
                             canadian=metric('Total Canadian Programming'), expenses=metric('Total Expenses')))
     if len({r['id'] for r in results}) != len(offsets) or len(results) < 140:

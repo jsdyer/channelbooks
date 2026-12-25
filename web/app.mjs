@@ -12,6 +12,8 @@ import {
 } from './ui.mjs';
 import { comparison, ranking, measures, compact } from './model.mjs';
 
+import { createStudio } from './studio.mjs';
+
 const pairs = await fetch('./presets.json').then((r) => r.json());
 start(({ rows, years, source }) => {
   const p = params(),
@@ -110,14 +112,24 @@ start(({ rows, years, source }) => {
   }
   const short = (r) =>
     r.id === '314600537' ? 'TSN' : r.name.split(/ \((?:former|formal)/i)[0];
-  function draw() {
+  const studio = createStudio({
+    rows, years, source, presets: pairs, initial: p, short,
+    pick([a, b], selected) {
+      $('a').value = a.id;
+      $('b').value = b.id;
+      key = selected ?? key;
+      draw('keep');
+    },
+  });
+  function draw(update) {
     const x = look($('a').value),
       y = look($('b').value),
       year = +$('year').value,
       i = years.indexOf(year);
     const score = comparison(x[key][i], y[key][i]),
       [label, desc] = measures[key];
-    route({ a: x.id, b: y.id, m: key, year });
+    const extra = studio(x, y, i, update === 'keep' ? 'keep' : 'compare');
+    route({ a: x.id, b: y.id, m: key, year, ...extra });
     [...$('metrics').children].forEach((b, j) =>
       b.setAttribute('aria-pressed', Object.keys(measures)[j] === key),
     );
@@ -156,13 +168,13 @@ start(({ rows, years, source }) => {
           'p',
           '',
           year +
-            ' revenue ' +
+            ' revenue (' + r.cells.revenue[i] + ') ' +
             cash(r.revenue[i]) +
-            ' · Total expenses ' +
+            ' · Total expenses (' + r.cells.expenses[i] + ') ' +
             cash(r.expenses[i]) +
-            ' · Operating income ' +
+            ' · Operating income (' + r.cells.income[i] + ') ' +
             cash(r.income[i]) +
-            ' · Canadian programming ' +
+            ' · Canadian programming (' + r.cells.canadian[i] + ') ' +
             cash(r.canadian[i]),
         ),
       );
@@ -217,5 +229,5 @@ start(({ rows, years, source }) => {
     });
     directory();
   }
-  draw();
+  draw('keep');
 });

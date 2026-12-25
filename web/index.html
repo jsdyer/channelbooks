@@ -8,6 +8,7 @@
 <title>Compare Canadian TV channel revenue and operating income · CoolCode</title>
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./studio.css">
 <link rel="preload" href="./display.woff2" as="font" type="font/woff2" crossorigin>
 <script type="module" src="./app.mjs"></script>
 {{VISIT_COUNTER}}
@@ -17,7 +18,7 @@
 <header><nav class="wrap"><a href="https://coolcode.ca/"><svg xmlns="http://www.w3.org/2000/svg" class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect fill="#161732" width="48" height="48" rx="12"/><path stroke="#6ff9dc" stroke-width="3" fill="none" d="m12 6 12 10L35 5M8 15h32v23H8z"/><path stroke="#ff927e" stroke-width="5" d="M15 21v11m9-11v11m9-11v11"/></svg>CoolCode.ca</a><a href="#method" id="how">Sources &amp; method ↓</a></nav>
 
 <div class="wrap hero"><div><div class="kicker">Canadian TV  &nbsp; / &nbsp; 2021 – 2025</div><h1>{{TITLE}}</h1>
-<p class="intro">Pick two TV services. See which brought in more money and how much each earned after operating expenses.</p>{{COMMITMENTS}}</div>
+<p class="intro">Who came out ahead after expenses? Play five rounds or compare any two TV services.</p>{{COMMITMENTS}}</div>
 <svg class="art" viewBox="0 0 325 196" aria-hidden="true">
 <defs><pattern id="scan" width="3" height="5" patternUnits="userSpaceOnUse"><path stroke="#20134a" opacity=".24" stroke-width="2" d="M0 1h3"/></pattern><clipPath id="screen"><rect x="65" y="60" width="149" height="94" rx="19"/></clipPath></defs>
 <g stroke="#555188" stroke-width="1.5" fill="none"><ellipse cx="169" cy="114" rx="160" ry="52" transform="rotate(-20 169 114)"/><circle cx="301" cy="46" r="5" fill="#ff927e"/></g>
@@ -31,6 +32,40 @@
 </div></header>
 <main class="wrap" id="main">
 <div id="loading" class="bad" role="status">Loading the public records…<noscript> Enable JavaScript to explore the tables. The official sources are linked below.</noscript></div><div id="app" hidden>
+<section id="studio" aria-label="TV money quiz and comparison" hidden>
+  <div class="row signal">
+    <span class="kicker"><i aria-hidden="true"></i><span id="broadcast"></span></span>
+    <button id="browse">All services ↓</button>
+  </div>
+  <h2 id="studioTitle" tabindex="-1"></h2>
+  <p id="hint"></p>
+  <div id="tvs"></div>
+  <div id="answers" aria-label="Choose the service with higher operating income" role="group"></div>
+  <div id="analysis" hidden>
+    <div id="key"><span>Operating income</span><span>Expenses</span><span id="lossKey">Loss</span></div>
+    <div class="billActions">
+      <div class="chips" role="group" aria-label="Display units">
+        <button id="dollars">Total dollars</button>
+        <button id="hundred">Per $100</button>
+      </div>
+      <button id="replay">↶ Show revenue</button>
+    </div>
+    <div id="verdict" role="status"></div>
+    <div class="studioControls">
+      <button id="continueGame" class="btn primary"></button>
+      <button id="linkResult" class="btn">Copy result link</button>
+      <button id="evidence" class="btn">Check the figures ↓</button>
+    </div>
+  </div>
+  <div class="row quizFoot">
+    <span id="info"></span>
+    <button id="pass">See the breakdown →</button>
+  </div>
+</section>
+<div class="row exploreHeading">
+  <h2 id="exploreTitle" tabindex="-1">Compare the channels</h2>
+  <button class="btn" id="backToStudio">See the breakdown ↑</button>
+</div>
 <div class="row presets"><div id="pairs" class="chips" aria-label="Sample comparisons"></div><button class="btn" id="share">Copy comparison link</button></div>
 <section class="board">
 <div class="tune"><label><span>01 &nbsp; First service</span><select id="a"></select></label>
@@ -42,15 +77,17 @@
 <div class="take" id="take"></div>
 <div class="history"><div class="row"><h2 id="axis"></h2><small>Choose a year to compare ↑</small></div>
 <div id="bars"></div></div>
-<details><summary>Check the numbers and sources</summary><div id="raw"></div></details>
+<details id="proof"><summary>Check the numbers and sources</summary><div id="raw"></div></details>
 </section>
 <section class="directory"><div class="kicker">Service directory</div><div class="row"><h2>Change the channel</h2><label><span class="sr">Find a service or owner</span><input type="search" id="find" placeholder="Search channels or owners"></label></div>
 <div class="row"><p class="note" id="total" role="status"></p><div class="chips" id="slots"></div></div><div id="guide"></div><button class="btn" id="more">Show more services</button></section>
 </div>
 <!-- common-use-links -->
-<details id="method"><summary>Sources &amp; method</summary><p>Source · <a href="https://crtc.gc.ca/eng/industr/fin.htm">CRTC financial summaries</a> → Discretionary and On-Demand → Individual → 2025 XLSX → Individuals. Includes 146 services and reporting years 2021–2025. Values are nominal Canadian dollars. A service is one undertaking, so Sportsnet, Sportsnet One and Sportsnet 360 have separate figures.</p><p>For example, in 2025 Sportsnet reported $759,171,310 in revenue and $5,114,303 in operating income. TSN reported $617,407,139 and $149,937,007 respectively. Operating income is measured before interest and taxes and differs from bottom-line profit. Programming expenses are a separate reported series. No audience counts, retail prices or owner totals are inferred.</p><p>Missing values stay blank. The directory sorts by the selected metric in the selected year. All differences use unrounded amounts. The chart compares magnitudes. Negative amounts carry a minus sign and hatching.</p></details>
+<details id="method"><summary>Sources &amp; method</summary><p>Source · <a href="https://crtc.gc.ca/eng/industr/fin.htm">CRTC financial summaries</a> → Discretionary and On-Demand → Individual → 2025 XLSX → Individuals. Includes 146 services and reporting years 2021–2025. Values are nominal Canadian dollars. A service is one undertaking, so Sportsnet, Sportsnet One and Sportsnet 360 have separate figures.</p><p>For example, in 2025 Sportsnet reported $759,171,310 in revenue and $5,114,303 in operating income. TSN reported $617,407,139 and $149,937,007 respectively. Operating income is measured before interest and taxes and differs from bottom-line profit. Programming expenses are a separate reported series. No audience counts, retail prices or owner totals are inferred.</p><p>In the quiz, choose the service with higher operating income in dollars, even if both reported losses. Each correct guess earns one point. Only comparisons with distinct operating incomes and complete figures qualify. The game starts with the selected pair, then uses other examples and a shuffle of the directory. Play again to shuffle the full set. A copy of a result opens the selected comparison. Guesses, later rounds and scores stay out of the link.</p>
+<p>The solid bar shows revenue left after expenses. Stripes show spending, with any excess past the revenue mark shown in red. Both services use the same scale. The per $100 view divides each figure by that service’s revenue and multiplies by 100. The quiz always scores on total dollars. Use Show revenue and then Subtract costs to replay the change. Each figure is an annual total.</p>
+<p>Missing values stay blank. The directory sorts by the selected metric in the selected year. All differences use unrounded amounts. The chart compares magnitudes. Negative amounts carry a minus sign and hatching.</p></details>
 </main>
 <footer class="wrap"><div class="row"><span>By Jeffrey Dyer · <a href="https://coolcode.ca/">CoolCode.ca</a></span><span>Data checked <time id="date">2026-12-22</time> · Canadian dollars</span></div>
-<p>Searches and comparisons stay in your browser. The site counter receives the tool ID only. Source links open the publisher’s site.</p>
+<p>Searches, comparisons and quiz scores stay in your browser. The site counter receives the tool ID only. Source links open the publisher’s site.</p>
 <nav><a href="/aircheckdiary/">Explore TV logs</a> <a href="{{SOURCE_URL}}">Source code</a> {{ISSUE_LINK}}</nav></footer>
 </body></html>

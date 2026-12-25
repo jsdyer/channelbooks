@@ -4,6 +4,7 @@ export const measures = {
     'Operating income',
     'Revenue less operating expenses. Negative amounts indicate an operating loss.',
   ],
+  expenses: ['Total expenses', 'Total expenses deducted from revenue to get operating income.'],
   canadian: [
     'Canadian programming',
     'Expenses the service reported for Canadian programming.',

@@ -1,0 +1,178 @@
+/* Programme desk */
+.hero { padding:8px 0 20px }
+.hero .art { max-width:240px }
+.hero h1 { font-size:clamp(2.4rem,6vw,4.8rem); margin:6px 0 10px }
+.hero .intro { margin-top:0 }
+#studio {
+  position:relative;
+  background:linear-gradient(140deg,#29234a,#1d1d39 60%);
+  border:1px solid #5c5286;
+  border-radius:22px;
+  padding:clamp(14px,2.2vw,26px);
+  box-shadow:0 25px 40px #08061030;
+}
+#studio::before {
+  content:"";
+  position:absolute;
+  width:96px; height:4px; left:26px; top:-1px;
+  background:linear-gradient(to right,#ffdc67 20%,#75ecd4 20% 40%,#ff91c8 40% 60%,#ff9470 60% 80%,#a39aff 80%);
+}
+.signal .kicker { color:#ffcda5; letter-spacing:.09em }
+.signal i {
+  display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:7px;
+  background:#ff907d; box-shadow:0 0 10px #ff745f;
+}
+#browse,#pass,#replay {
+  font-size:.89rem; font-weight:700; padding:6px 0;
+  text-decoration:underline; text-underline-offset:4px;
+}
+#studioTitle { font-size:clamp(1.8rem,3.35vw,2.55rem); margin:4px 0 7px; text-wrap:balance }
+#hint,#info { color:#d7d5f4; line-height:1.32 }
+#info a { color:#a7f5e9; font-weight:650 }
+#tvs,#answers {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(9px,2vw,22px); margin-top:14px;
+}
+#tvs > :first-child,#answers > :first-child { --glow:var(--one); --phosphor:#153336 }
+#tvs > :last-child,#answers > :last-child { --glow:var(--two); --phosphor:#402534 }
+.tv {
+  min-width:0; border:1px solid #746998; border-radius:19px; padding:7px; background:#48416a;
+  box-shadow:0 4px 0 #0b091f;
+  display:grid; grid-template-rows:1fr auto;
+}
+.tube {
+  display:grid; grid-template-rows:1fr auto auto auto; min-width:0;
+  color:var(--glow); padding:clamp(12px,1.6vw,21px);
+  background:
+    repeating-linear-gradient(#0000 0 3px,#13102130 3px 5px),
+    radial-gradient(ellipse,var(--phosphor) 32%,#17132d 100%);
+  border:2px solid #131125;
+  border-radius:20px;
+}
+.station { display:flex; align-items:center; gap:10px }
+.station span {
+  flex:none; white-space:nowrap; color:#15162d; background:var(--glow); border-radius:5px;
+  padding:3px 7px; font-size:.76rem; font-weight:900;
+}
+.station::after {
+  content:"";margin-left:auto; opacity:.6; width:28px; height:14px; flex:none;
+  background:repeating-linear-gradient(115deg,transparent 0 4px,currentColor 4px 7px);
+}
+.station h3 { min-width:0; font-size:clamp(1.1rem,1.8vw,1.42rem); color:white; letter-spacing:-.02em }
+.readout { display:block; min-width:0; font:650 clamp(2.1rem,4.85vw,3.6rem)/1 Title,DM,sans-serif;
+  margin:10px 0 1px; letter-spacing:-.02em }
+.what { font-size:.86rem; color:#f6f6ff }
+.meter { height:20px; margin-top:13px; border-radius:3px; position:relative; background:#060813b8 }
+.meter>* { position:absolute; height:100%; top:0; left:0 }
+.gross { background:currentColor; border-radius:3px }
+.costs { background:repeating-linear-gradient(120deg,#494766 0 4px,#777496 4px 7px) }
+.tick { width:2px; transform:translateX(-100%); background:#ffffee; top:-12%; height:124% }
+.excess { background:repeating-linear-gradient(120deg,#972438 0 4px,#ff6973 4px 7px) }
+@media(prefers-reduced-motion:no-preference) {
+  .costs { animation:debit .8s ease-out; transform-origin:right }
+  .excess { animation:debit .3s .8s ease-out backwards; transform-origin:left }
+  @keyframes debit { from { transform:scaleX(0) } to { transform:scaleX(1) } }
+}
+.bill {
+  font-size:.9rem; line-height:1.36; display:grid; grid-template-columns:auto auto;
+  padding:8px clamp(8px,1vw,16px); column-gap:5px; background:#272540;
+  border-radius:6px 6px 11px 11px; margin-top:6px;
+}
+.bill dd { text-align:right; font-weight:650 }
+.bill dt:nth-last-child(2),.bill dd:last-child { border-top:1px dashed #9386be; color:var(--glow); padding-top:2px; margin-top:3px; font-weight:850 }
+#answers button {
+  color:#111327; background:var(--glow); font-weight:850; min-height:48px;
+  border-radius:12px; padding:10px 14px; text-align:center; line-height:1.15;
+  box-shadow:0 3px #070a18;
+}
+#answers button:hover { text-decoration:underline }
+#answers button:active { transform:translateY(2px) }
+.quizFoot,.billActions,.studioControls { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-top:14px }
+.quizFoot,.billActions { justify-content:space-between }
+#info { font-size:.86rem }
+#verdict {
+  margin:12px 0 8px; line-height:1.35; padding:11px 14px; background:#14152e;
+  border-left:4px solid #ffda75; border-radius:6px;
+}
+.rates { display:block; font-size:.93rem; color:#dddafa; margin-top:4px }
+.score { color:#ffda75 }
+.studioControls button { min-height:40px }
+#continueGame { background:#ffda75; border-color:#ffda75 }
+.exploreHeading { margin:32px 0 18px; scroll-margin-top:10px; }
+#studio[hidden]+.exploreHeading { margin-top:0 }
+#exploreTitle { font-size:clamp(1.45rem,3.2vw,2rem); scroll-margin-top:16px }
+#proof { scroll-margin-block:15px }
+#proof a { display:inline-block; margin-top:12px }
+#key {
+  display:flex; flex-wrap:wrap; justify-content:center;
+  gap:5px 15px; margin-top:12px; font-size:.8rem; color:#e2e0ff;
+}
+#key span { display:flex; align-items:center; gap:6px }
+#key span::before {
+  content:""; display:inline-block; height:11px; width:20px; border-radius:2px;
+  background:linear-gradient(to right,var(--one) 50%,var(--two) 50%);
+}
+#key span:nth-child(2)::before { background:repeating-linear-gradient(120deg,#494766 0 4px,#918eae 4px 7px) }
+#key #lossKey::before { background:repeating-linear-gradient(120deg,#972438 0 4px,#ff6973 4px 7px) }
+.revenueOnly .bill > :nth-child(-n+2) { color:var(--glow); font-weight:850 }
+.revenueOnly .bill > :is(dt:nth-last-child(2), dd:last-child) { color:inherit; font-weight:500 }
+@media(max-width:720px) {
+  .hero { padding:8px 0 12px }
+  .hero h1 { font-size:clamp(1.85rem,8.5vw,3.8rem); margin-top:5px }
+  .hero .art { width:24%; top:3px }
+  .hero .intro { font-size:.96rem }
+  .hero [data-coolcode-commitments] { font-size:.8rem }
+  #studio { margin:0 -5px; border-radius:16px; padding:10px 11px }
+  #studio::before { left:12px; width:74px }
+  #studioTitle { font-size:clamp(1.35rem,5.8vw,1.75rem); margin:2px 0 5px }
+  #hint,#info,#browse,#pass,#replay { font-size:.82rem }
+  .signal .kicker { font-size:.64rem; letter-spacing:.04em }
+  .signal i { width:6px; height:6px; margin-right:4px }
+  #tvs,#answers { gap:8px; margin-top:11px }
+  .tv { padding:4px; border-radius:13px }
+  .tube { padding:10px 7px; border-radius:12px }
+  .station { gap:5px }
+  .station::after { display:none }
+  .station h3 { min-width:0; font-size:clamp(.83rem,3.5vw,1.04rem) }
+  .station span { padding:2px 4px; font-size:.65rem }
+  .readout { font-size:clamp(1.52rem,6.92vw,3rem); margin-top:9px }
+  .what { font-size:.76rem }
+  .meter { height:12px; margin-top:7px }
+  .bill { padding:6px 7px; font-size:.83rem }
+  #answers button { font-size:.95rem; padding:9px 6px; min-height:42px }
+  #key { font-size:.72rem; gap:6px 12px }
+  .quizFoot,.billActions,.studioControls { margin-top:10px; gap:4px 8px }
+  .quizFoot { line-height:1.4 }
+  #info { font-size:.76rem }
+  #verdict { padding:9px; font-size:.95rem; margin-top:6px }
+  .rates { font-size:.83rem }
+  #continueGame { flex-basis:100%; font-size:.95rem }
+  .studioControls button { flex:1; padding:6px }
+}
+@media(max-width:535px) {
+  .bill { grid-template-columns:1fr; font-size:.74rem }
+  .bill dt { color:#e2dff4 }
+  .bill dd { text-align:left; font-size:.86rem }
+  .bill dd:last-child { border:0; padding:0; margin:0 }
+  .billActions .chips { gap:5px }
+}
+@media(max-width:360px) {
+  #studio { padding-inline:8px }
+  .signal .kicker { font-size:.59rem; letter-spacing:0 }
+  .signal i { display:none }
+  .hero .art { width:21% }
+  .station span { display:none }
+  .tube { padding:8px 6px }
+  .what { font-size:.7rem }
+  .readout { font-size:1.44rem }
+  .bill { padding-inline:4px }
+  #replay { font-size:.75rem }
+  .bill dd { font-size:.81rem }
+}
+@media print {
+  #studio { background:white; break-inside:avoid }
+  #studio * { color:#111 !important }
+  .tv,.tube,.bill,#verdict,.station span { background:white }
+  .tv { box-shadow:none; border-color:#111 }
+  .meter,.quizFoot,#answers,.studioControls,.billActions,#key { display:none }
+}

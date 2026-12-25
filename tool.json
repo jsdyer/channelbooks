@@ -1,7 +1,7 @@
 {
   "id": "channelbooks",
   "title": "Channel Books",
-  "description": "Put two Canadian TV channels side by side. Explore revenue, operating income and Canadian programming expenses from 2021 to 2025.",
+  "description": "Guess which Canadian TV channel led after expenses. Watch the costs come off, compare each $100 of revenue or rank services from 2021 to 2025.",
   "category": "media",
   "tags": [
     "television",
@@ -11,7 +11,11 @@
     "revenues",
     "CRTC",
     "Canadian programming",
-    "CBC"
+    "CBC",
+    "TV quiz",
+    "operating income",
+    "operating expenses",
+    "channel margins"
   ],
   "icon": "tv-minimal",
   "url": "/channelbooks/",
